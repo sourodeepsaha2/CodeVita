@@ -524,15 +524,15 @@
 }
 
 .reflection-outcome-pill.outcome-breakthrough {
-  border-color: rgba(52, 211, 153, 0.3);
-  color: #34d399;
-  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(5, 150, 105, 0.25);
+  color: #059669;
+  background: rgba(5, 150, 105, 0.08);
 }
 
 .reflection-outcome-pill.outcome-struggle {
-  border-color: rgba(248, 113, 113, 0.25);
-  color: #fca5a5;
-  background: rgba(248, 113, 113, 0.06);
+  border-color: rgba(220, 38, 38, 0.25);
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.06);
 }
 
 .reflection-entry-notes > div > span {
