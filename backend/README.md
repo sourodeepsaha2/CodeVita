@@ -1,4 +1,4 @@
-# Code Vita API
+# AlgoLog API
 
 ## Local setup
 

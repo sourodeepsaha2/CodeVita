@@ -1,4 +1,4 @@
-# Code Vita launch scope
+# AlgoLog launch scope
 
 Target launch: November 18, 2026.
 

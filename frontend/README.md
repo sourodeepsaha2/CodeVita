@@ -1,4 +1,4 @@
-# Code Vita frontend
+# AlgoLog frontend
 
 ## Run locally
 
