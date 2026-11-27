@@ -202,12 +202,12 @@ export default function ReviewPage() {
       <section className="journal-backup" aria-label="Journal backup">
         <div>
           <h2>Keep a copy of your journal</h2>
-          <p>Export your account entries or restore them from a Code Vita backup.</p>
+          <p>Export your account entries or restore them from an AlgoLog backup.</p>
         </div>
         <div className="journal-backup-actions">
           <button type="button" className="btn-outline-cv" onClick={exportBackup}>Download backup</button>
           <button type="button" className="btn-outline-cv" onClick={() => backupInputRef.current?.click()}>Import backup</button>
-          <input ref={backupInputRef} type="file" accept=".json,application/json" onChange={importBackup} aria-label="Choose a Code Vita journal backup" hidden />
+          <input ref={backupInputRef} type="file" accept=".json,application/json" onChange={importBackup} aria-label="Choose an AlgoLog journal backup" hidden />
         </div>
         {backupMessage && <p className="journal-backup-message" role="status">{backupMessage}</p>}
       </section>

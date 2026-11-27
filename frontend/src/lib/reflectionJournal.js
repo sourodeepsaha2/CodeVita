@@ -1,5 +1,7 @@
-const STORAGE_KEY = "code-vita-reflection-journal";
-const BACKUP_FORMAT = "code-vita-reflection-journal";
+const STORAGE_KEY = "algolog-reflection-journal";
+const LEGACY_STORAGE_KEY = "code-vita-reflection-journal";
+const BACKUP_FORMAT = "algolog-reflection-journal";
+const LEGACY_BACKUP_FORMAT = "code-vita-reflection-journal";
 const BACKUP_VERSION = 1;
 
 const REVIEW_INTERVAL_DAYS = [1, 2, 4, 7, 14];
@@ -22,7 +24,7 @@ export function getNextReviewAt(confidence, from = new Date()) {
 
 export function loadReflections() {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!stored) return [];
     const reflections = JSON.parse(stored);
     return Array.isArray(reflections) ? reflections : [];
@@ -66,8 +68,8 @@ export function parseReflectionBackup(contents) {
     throw new Error("This file isn’t valid JSON.");
   }
 
-  if (!backup || backup.format !== BACKUP_FORMAT) {
-    throw new Error("This file isn’t a Code Vita journal backup.");
+  if (!backup || (backup.format !== BACKUP_FORMAT && backup.format !== LEGACY_BACKUP_FORMAT)) {
+    throw new Error("This file isn’t an AlgoLog journal backup.");
   }
   if (backup.version !== BACKUP_VERSION) {
     throw new Error("This journal backup uses an unsupported format version.");
