@@ -4,9 +4,10 @@ import { apiRequest } from "../lib/api";
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const REMEMBER_KEY = "codevita:rememberedEmail";
+  const REMEMBER_KEY = "algolog:rememberedEmail";
+  const LEGACY_REMEMBER_KEY = "codevita:rememberedEmail";
   const getRememberedEmail = () => {
-    try { return localStorage.getItem(REMEMBER_KEY) || ""; }
+    try { return localStorage.getItem(REMEMBER_KEY) || localStorage.getItem(LEGACY_REMEMBER_KEY) || ""; }
     catch { return ""; }
   };
   const [form, setForm] = useState(() => ({
@@ -120,10 +121,10 @@ export default function LoginPage() {
                   fontWeight: "700",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  color: "#9bb4ff",
+                  color: "var(--cv-accent-text)",
                 }}
               >
-                Code Vita
+                AlgoLog
               </span>
             </Link>
             <h1 style={{ fontSize: "1.8rem", fontWeight: "800", marginTop: "20px", marginBottom: "8px" }}>
@@ -144,7 +145,7 @@ export default function LoginPage() {
                   background: "rgba(239,68,68,0.1)",
                   border: "1px solid rgba(239,68,68,0.3)",
                   borderRadius: "8px",
-                  color: "#f87171",
+                  color: "#dc2626",
                   fontSize: "0.87rem",
                   marginBottom: "16px",
                   display: "flex",
@@ -160,7 +161,7 @@ export default function LoginPage() {
             <div style={{ marginBottom: "16px" }}>
               <label
                 htmlFor="login-email"
-                style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "#cbd5e1" }}
+                style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "var(--cv-text)" }}
               >
                 Email Address
               </label>
@@ -186,7 +187,7 @@ export default function LoginPage() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
                 <label
                   htmlFor="login-password"
-                  style={{ fontSize: "0.85rem", fontWeight: "600", color: "#cbd5e1" }}
+                  style={{ fontSize: "0.85rem", fontWeight: "600", color: "var(--cv-text)" }}
                 >
                   Password
                 </label>
@@ -221,7 +222,7 @@ export default function LoginPage() {
                     padding: "4px",
                     transition: "color 0.2s",
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.color = "#9bb4ff"}
+                  onMouseEnter={(e) => e.currentTarget.style.color = "var(--cv-accent-text-hover)"}
                   onMouseLeave={(e) => e.currentTarget.style.color = "var(--cv-text-muted)"}
                   aria-label={showPass ? "Hide password" : "Show password"}
                 >
@@ -240,11 +241,11 @@ export default function LoginPage() {
                 style={{
                   width: "16px",
                   height: "16px",
-                  accentColor: "#6d91f5",
+                  accentColor: "var(--cv-accent)",
                   cursor: "pointer",
                 }}
               />
-              <label htmlFor="login-remember" style={{ fontSize: "0.85rem", color: "#94a3b8", cursor: "pointer" }}>
+              <label htmlFor="login-remember" style={{ fontSize: "0.85rem", color: "var(--cv-text-muted)", cursor: "pointer" }}>
                 Remember me for 30 days
               </label>
             </div>
@@ -279,13 +280,13 @@ export default function LoginPage() {
           </form>
 
           {/* Sign up link */}
-          <p style={{ textAlign: "center", marginTop: "24px", color: "#94a3b8", fontSize: "0.9rem" }}>
+          <p style={{ textAlign: "center", marginTop: "24px", color: "var(--cv-text-muted)", fontSize: "0.9rem" }}>
             Don't have an account?{" "}
             <Link
               to="/signup"
-              style={{ color: "#9bb4ff", fontWeight: "600", textDecoration: "none" }}
-              onMouseEnter={(e) => e.currentTarget.style.color = "#c4b5fd"}
-              onMouseLeave={(e) => e.currentTarget.style.color = "#9bb4ff"}
+              style={{ color: "var(--cv-accent-text)", fontWeight: "600", textDecoration: "none" }}
+              onMouseEnter={(e) => e.currentTarget.style.color = "var(--cv-accent-text-hover)"}
+              onMouseLeave={(e) => e.currentTarget.style.color = "var(--cv-accent-text)"}
             >
               Sign up free
             </Link>

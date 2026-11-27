@@ -157,9 +157,9 @@ export default function SignupPage() {
             ✅
           </div>
           <h2 style={{ fontSize: "1.8rem", marginBottom: "12px", fontWeight: "800" }}>Welcome aboard!</h2>
-          <p style={{ color: "#94a3b8", marginBottom: "8px" }}>
+          <p style={{ color: "var(--cv-text-muted)", marginBottom: "8px" }}>
             You’re signed in as{" "}
-            <span style={{ color: "#9bb4ff", fontWeight: "600" }}>@{form.username}</span>{" "}
+            <span style={{ color: "var(--cv-accent-text)", fontWeight: "600" }}>@{form.username}</span>{" "}
           </p>
           <p style={{ color: "var(--cv-text-muted)", fontSize: "0.88rem", marginBottom: "32px" }}>
             Your account is ready. Start by capturing a reflection or explore the practice area.
@@ -233,8 +233,8 @@ export default function SignupPage() {
               >
                 {"</>"}
               </div>
-              <span style={{ fontSize: "0.75rem", fontWeight: "700", letterSpacing: "0.12em", textTransform: "uppercase", color: "#9bb4ff" }}>
-                Code Vita
+              <span style={{ fontSize: "0.75rem", fontWeight: "700", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--cv-accent-text)" }}>
+                AlgoLog
               </span>
             </Link>
             <h1 style={{ fontSize: "1.8rem", fontWeight: "800", marginTop: "20px", marginBottom: "8px" }}>
@@ -248,13 +248,13 @@ export default function SignupPage() {
           {/* Form */}
           <form onSubmit={handleSubmit} noValidate>
             {errors.form && (
-              <div role="alert" style={{ padding: "10px 14px", marginBottom: "16px", border: "1px solid rgba(239,68,68,0.3)", borderRadius: "8px", color: "#f87171", background: "rgba(239,68,68,0.1)", fontSize: "0.87rem" }}>
+              <div role="alert" style={{ padding: "10px 14px", marginBottom: "16px", border: "1px solid rgba(239,68,68,0.3)", borderRadius: "8px", color: "#dc2626", background: "rgba(239,68,68,0.1)", fontSize: "0.87rem" }}>
                 {errors.form}
               </div>
             )}
             {/* Username */}
             <div style={{ marginBottom: "16px" }}>
-              <label htmlFor="signup-username" style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "#cbd5e1" }}>
+              <label htmlFor="signup-username" style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "var(--cv-text)" }}>
                 Username
               </label>
               <div style={{ position: "relative" }}>
@@ -276,13 +276,13 @@ export default function SignupPage() {
                 />
               </div>
               {errors.username && (
-                <p style={{ color: "#f87171", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.username}</p>
+                <p style={{ color: "#dc2626", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.username}</p>
               )}
             </div>
 
             {/* Email */}
             <div style={{ marginBottom: "16px" }}>
-              <label htmlFor="signup-email" style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "#cbd5e1" }}>
+              <label htmlFor="signup-email" style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "var(--cv-text)" }}>
                 Email Address
               </label>
               <input
@@ -299,13 +299,13 @@ export default function SignupPage() {
                 style={inputStyle("email")}
               />
               {errors.email && (
-                <p style={{ color: "#f87171", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.email}</p>
+                <p style={{ color: "#dc2626", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.email}</p>
               )}
             </div>
 
             {/* Password */}
             <div style={{ marginBottom: "16px" }}>
-              <label htmlFor="signup-password" style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "#cbd5e1" }}>
+              <label htmlFor="signup-password" style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "var(--cv-text)" }}>
                 Password
               </label>
               <div style={{ position: "relative" }}>
@@ -333,13 +333,13 @@ export default function SignupPage() {
               </div>
               <PasswordStrength password={form.password} />
               {errors.password && (
-                <p style={{ color: "#f87171", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.password}</p>
+                <p style={{ color: "#dc2626", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.password}</p>
               )}
             </div>
 
             {/* Confirm Password */}
             <div style={{ marginBottom: "20px" }}>
-              <label htmlFor="signup-confirm" style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "#cbd5e1" }}>
+              <label htmlFor="signup-confirm" style={{ display: "block", fontSize: "0.85rem", fontWeight: "600", marginBottom: "8px", color: "var(--cv-text)" }}>
                 Confirm Password
               </label>
               <div style={{ position: "relative" }}>
@@ -369,7 +369,7 @@ export default function SignupPage() {
                 <p style={{ color: "#10b981", fontSize: "0.78rem", marginTop: "6px" }}>✓ Passwords match</p>
               )}
               {errors.confirm && (
-                <p style={{ color: "#f87171", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.confirm}</p>
+                <p style={{ color: "#dc2626", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.confirm}</p>
               )}
             </div>
 
@@ -384,17 +384,17 @@ export default function SignupPage() {
                     setAgreed(e.target.checked);
                     setErrors((prev) => ({ ...prev, agreed: "" }));
                   }}
-                  style={{ width: "16px", height: "16px", marginTop: "2px", accentColor: "#6d91f5", flexShrink: 0, cursor: "pointer" }}
+                  style={{ width: "16px", height: "16px", marginTop: "2px", accentColor: "var(--cv-accent)", flexShrink: 0, cursor: "pointer" }}
                 />
-                <span style={{ fontSize: "0.84rem", color: "#94a3b8", lineHeight: 1.5 }}>
-                  I agree to Code Vita's{" "}
-                  <a href="#" style={{ color: "#9bb4ff", textDecoration: "none" }}>Terms of Service</a>
+                <span style={{ fontSize: "0.84rem", color: "var(--cv-text-muted)", lineHeight: 1.5 }}>
+                  I agree to AlgoLog's{" "}
+                  <a href="#" style={{ color: "var(--cv-accent-text)", textDecoration: "none" }}>Terms of Service</a>
                   {" "}and{" "}
-                  <a href="#" style={{ color: "#9bb4ff", textDecoration: "none" }}>Privacy Policy</a>
+                  <a href="#" style={{ color: "var(--cv-accent-text)", textDecoration: "none" }}>Privacy Policy</a>
                 </span>
               </label>
               {errors.agreed && (
-                <p style={{ color: "#f87171", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.agreed}</p>
+                <p style={{ color: "#dc2626", fontSize: "0.78rem", marginTop: "6px" }}>⚠ {errors.agreed}</p>
               )}
             </div>
 
@@ -428,11 +428,11 @@ export default function SignupPage() {
           </form>
 
           {/* Login link */}
-          <p style={{ textAlign: "center", marginTop: "24px", color: "#94a3b8", fontSize: "0.9rem" }}>
+          <p style={{ textAlign: "center", marginTop: "24px", color: "var(--cv-text-muted)", fontSize: "0.9rem" }}>
             Already have an account?{" "}
             <Link
               to="/login"
-              style={{ color: "#9bb4ff", fontWeight: "600", textDecoration: "none" }}
+              style={{ color: "var(--cv-accent-text)", fontWeight: "600", textDecoration: "none" }}
             >
               Sign in
             </Link>
