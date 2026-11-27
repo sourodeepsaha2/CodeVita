@@ -3,7 +3,7 @@ import "./FAQ.css";
 
 const DEFAULT_ITEMS = [
   {
-    q: "Is Code Vita free to use?",
+    q: "Is AlgoLog free to use?",
     a: "Yes. You can create a free account and practice a large part of the problem bank, join weekly contests and track your progress at no cost.",
   },
   {

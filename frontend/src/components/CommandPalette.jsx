@@ -3,9 +3,9 @@ import { Link, useNavigate } from "react-router";
 import "./CommandPalette.css";
 
 const COMMANDS = [
-  { label: "Go to home", detail: "Open the Code Vita homepage", href: "/", keywords: "home start" },
-  { label: "Browse practice problems", detail: "Filter the Code Vita problem set", href: "/problems", keywords: "practice problems dsa coding" },
-  { label: "Create an account", detail: "Sign up for Code Vita", href: "/signup", keywords: "register signup join" },
+  { label: "Go to home", detail: "Open the AlgoLog homepage", href: "/", keywords: "home start" },
+  { label: "Browse practice problems", detail: "Filter the AlgoLog problem set", href: "/problems", keywords: "practice problems dsa coding" },
+  { label: "Create an account", detail: "Sign up for AlgoLog", href: "/signup", keywords: "register signup join" },
   { label: "Log in", detail: "Continue to your account", href: "/login", keywords: "signin sign in" },
   { label: "Open reflection journal", detail: "Review your problem solving notes", href: "/review", keywords: "practice journal review spaced repetition" },
   { label: "View learning progress", detail: "See practice activity and topics to revisit", href: "/progress", keywords: "progress insights activity mistakes topics analytics" },
