@@ -90,7 +90,7 @@ async function seed() {
   await mongoose.connect(process.env.DB_CONNECT_STRING);
   let admin = await User.findOne({ emailId });
   if (!admin) {
-    const [firstName, ...lastName] = (process.env.ADMIN_NAME || 'Code Vita Admin').trim().split(/\s+/);
+    const [firstName, ...lastName] = (process.env.ADMIN_NAME || 'AlgoLog Admin').trim().split(/\s+/);
     admin = await User.create({ firstName, lastName: lastName.join(' ') || 'Admin', emailId, password: await bcrypt.hash(password, 10), role: 'admin' });
   } else if (admin.role !== 'admin') {
     admin.role = 'admin';
@@ -100,11 +100,11 @@ async function seed() {
   for (const problem of problems) {
     await Problem.findOneAndUpdate({ title: problem.title }, { ...problem, problemCreator: admin._id }, { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true });
   }
-  console.log(`Seeded ${problems.length} Code Vita practice problems.`);
+  console.log(`Seeded ${problems.length} AlgoLog practice problems.`);
 }
 
 if (require.main === module) {
-  seed().catch((error) => { console.error('Could not seed Code Vita:', error.message); process.exitCode = 1; }).finally(() => mongoose.disconnect());
+  seed().catch((error) => { console.error('Could not seed AlgoLog:', error.message); process.exitCode = 1; }).finally(() => mongoose.disconnect());
 }
 
 module.exports = { seed, problems };

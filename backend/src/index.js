@@ -67,10 +67,10 @@ const startServer = async () => {
         }
         await redisClient.connect();
         app.listen(port, '0.0.0.0', () => {
-            console.log(`Code Vita API listening on port ${port}`);
+            console.log(`AlgoLog API listening on port ${port}`);
         });
     } catch (error) {
-        console.error('Code Vita API failed to start:', error.message);
+        console.error('AlgoLog API failed to start:', error.message);
         if (redisClient.isOpen) redisClient.destroy();
         await mongoose.disconnect().catch(() => {});
         process.exitCode = 1;
