@@ -1,7 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router";
 import { useState, useEffect } from "react";
 import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
 import { apiRequest } from "../lib/api";
 
 const NAV_LINKS = [
@@ -84,7 +83,6 @@ export default function Navbar() {
             >
               <span>Search</span><kbd>⌘ K</kbd>
             </button>
-            <ThemeToggle />
             {user ? <><span className="nav-user-name">@{user.username || user.firstName}</span><button type="button" className="btn-outline-cv btn-sm" onClick={signOut}>Log Out</button></> : <>
               <Link to="/login" id="nav-login" className="btn-outline-cv btn-sm">Log In</Link>
               <Link to="/signup" id="nav-signup" className="btn-primary-cv btn-sm">Sign Up Free</Link>
@@ -93,7 +91,6 @@ export default function Navbar() {
 
           {/* Mobile controls */}
           <div className="nav-mobile-controls">
-            <ThemeToggle id="btn-theme-toggle-mobile" />
             <button
               type="button"
               id="btn-mobile-menu"
