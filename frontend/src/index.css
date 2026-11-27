@@ -1,44 +1,8 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-/* ─── Custom Design Tokens ─── */
-/* Theme is controlled by the data-theme attribute on <html> (see useTheme). */
+/* ─── Custom Design Tokens (Light Theme Only) ─── */
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --cv-bg: #101722;
-  --cv-surface: #172231;
-  --cv-surface-2: #202d3e;
-  --cv-surface-alpha: rgba(23, 34, 49, 0.82);
-  --cv-glass: rgba(23, 34, 49, 0.92);
-  --cv-input-bg: rgba(32, 45, 62, 0.86);
-  --cv-input-bg-focus: #202d3e;
-  --cv-nav-bg: rgba(16, 23, 34, 0.88);
-  --cv-nav-bg-scrolled: rgba(16, 23, 34, 0.97);
-  --cv-section-alt: rgba(32, 45, 62, 0.42);
-  --cv-footer-bg: #121b28;
-  --cv-border: rgba(129, 157, 194, 0.18);
-  --cv-accent: #6d91f5;
-  --cv-accent-2: #9bb4ff;
-  --cv-accent-3: #d6b477;
-  --cv-accent-text: #9bb4ff;
-  --cv-accent-text-hover: #c0d0ff;
-  --cv-text: #edf2f8;
-  --cv-text-2: #b2bfce;
-  --cv-text-soft: #d0d9e4;
-  --cv-text-muted: #8796a9;
-  --cv-danger: #f87171;
-  --cv-success: #10b981;
-  --cv-warning: #e7b86b;
-  --cv-orb-opacity: 1;
-  --cv-glow: 0 0 32px rgba(109, 145, 245, 0.18);
-  --cv-glow-sm: 0 8px 24px rgba(5, 12, 24, 0.22);
-  --cv-radius: 12px;
-  --cv-radius-lg: 20px;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-}
-
 [data-theme="light"] {
   color-scheme: light;
   --cv-bg: #f4f6f9;
@@ -68,6 +32,10 @@
   --cv-orb-opacity: 0.5;
   --cv-glow: 0 0 28px rgba(54, 95, 199, 0.14);
   --cv-glow-sm: 0 8px 24px rgba(31, 50, 82, 0.1);
+  --cv-radius: 12px;
+  --cv-radius-lg: 20px;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
 /* ─── Base Reset ─── */
@@ -126,14 +94,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ─── Gradient Text ─── */
 .gradient-text {
-  background: linear-gradient(120deg, #9bb4ff 0%, #dbe5fa 100%);
+  background: linear-gradient(120deg, #1d4ed8 0%, #3b82f6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-text-purple {
-  background: linear-gradient(120deg, #c0d0ff 0%, #6d91f5 100%);
+  background: linear-gradient(120deg, #365fc7 0%, #4338ca 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -413,7 +381,7 @@ h1, h2, h3, h4, h5, h6 {
 /* ─── Code Block ─── */
 .code-block {
   background: rgba(15, 23, 36, 0.96);
-  color: #e2e8f0; /* editor stays dark in both themes */
+  color: #e2e8f0; /* code preview */
   white-space: pre; /* keep code indentation */
   border: 1px solid rgba(109, 145, 245, 0.2);
   border-radius: 12px;
@@ -636,14 +604,10 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  background-image: linear-gradient(135deg, #9bb4ff, #6d91f5);
+  background-image: linear-gradient(135deg, #365fc7, #25499f);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-
-[data-theme="light"] .cv-logo-text {
-  background-image: linear-gradient(135deg, #365fc7, #365fc7);
 }
 
 /* ─── Theme toggle ─── */
