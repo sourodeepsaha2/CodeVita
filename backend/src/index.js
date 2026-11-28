@@ -66,9 +66,22 @@ const startServer = async () => {
             console.log('Removed obsolete unique index from solved problems.');
         }
         await redisClient.connect();
-        app.listen(port, '0.0.0.0', () => {
+        const server = app.listen(port, '0.0.0.0', () => {
             console.log(`AlgoLog API listening on port ${port}`);
         });
+
+        const handleShutdown = async (signal) => {
+            console.log(`Received ${signal}. Shutting down gracefully...`);
+            server.close(async () => {
+                if (redisClient.isOpen) await redisClient.quit().catch(() => {});
+                await mongoose.disconnect().catch(() => {});
+                console.log('AlgoLog API terminated cleanly.');
+                process.exit(0);
+            });
+        };
+
+        process.on('SIGTERM', () => handleShutdown('SIGTERM'));
+        process.on('SIGINT', () => handleShutdown('SIGINT'));
     } catch (error) {
         console.error('AlgoLog API failed to start:', error.message);
         if (redisClient.isOpen) redisClient.destroy();
