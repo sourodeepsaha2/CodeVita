@@ -67,6 +67,13 @@ function ProblemPractice({ id, search }) {
     setError("");
   };
 
+  const handleEditorKeyDown = (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && !submitting && code.trim()) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+    }
+  };
+
   const submit = async (event) => {
     event.preventDefault();
     setSubmitting(true);
@@ -129,11 +136,11 @@ function ProblemPractice({ id, search }) {
           </select>
           <div className="workspace-actions">
             <button type="button" className="btn-outline-cv btn-sm" onClick={resetCode} disabled={submitting || code === starterCode} title="Restore starter code">Reset</button>
-            <button className="btn-primary-cv" disabled={submitting || !code.trim()}>{submitting ? "Checking…" : blindRetry ? "Submit blind retry" : "Submit solution"}</button>
+            <button className="btn-primary-cv" disabled={submitting || !code.trim()} title="Submit solution (Ctrl/⌘ + Enter)">{submitting ? "Checking…" : blindRetry ? "Submit blind retry" : "Submit solution"}</button>
           </div>
         </div>
         <label className="sr-only" htmlFor="source-code">Your solution</label>
-        <textarea id="source-code" className="source-editor" spellCheck="false" value={code} onChange={(event) => setCode(event.target.value)} placeholder="Write your solution here…" />
+        <textarea id="source-code" className="source-editor" spellCheck="false" value={code} onChange={(event) => setCode(event.target.value)} onKeyDown={handleEditorKeyDown} placeholder="Write your solution here…" />
         {error && <p className="submission-error" role="alert">{error}</p>}
         {result && <section className={`submission-result result-${result.status}`} aria-live="polite">
           <strong>{result.status === "accepted" ? "Accepted" : result.status === "wrong" ? "Not quite" : "Execution error"}</strong>
