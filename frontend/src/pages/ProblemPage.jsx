@@ -50,6 +50,15 @@ function ProblemPractice({ id, search }) {
     return () => { active = false; };
   }, [id]);
 
+  useEffect(() => {
+    if (!showReflection) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape" && !savingReflection) setShowReflection(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showReflection, savingReflection]);
+
   const getStarterCode = (targetLanguage) => {
     const starter = problem?.startCode?.find((entry) => entry.language?.toLowerCase() === targetLanguage);
     return starter?.CompleteCode || starter?.completeCode || "";
