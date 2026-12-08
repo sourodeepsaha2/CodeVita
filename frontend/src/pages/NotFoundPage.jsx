@@ -1,7 +1,9 @@
 import { Link } from "react-router";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import "./NotFoundPage.css";
 
 export default function NotFoundPage() {
+  useDocumentTitle("Page not found");
   return (
     <main className="not-found-page">
       <div className="not-found-orb not-found-orb-one" aria-hidden="true" />
