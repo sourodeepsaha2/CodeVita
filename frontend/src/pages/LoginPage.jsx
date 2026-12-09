@@ -1,8 +1,10 @@
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { apiRequest } from "../lib/api";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 export default function LoginPage() {
+  useDocumentTitle("Sign in");
   const navigate = useNavigate();
   const REMEMBER_KEY = "algolog:rememberedEmail";
   const LEGACY_REMEMBER_KEY = "codevita:rememberedEmail";
