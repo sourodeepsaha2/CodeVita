@@ -25,6 +25,7 @@ export default function ProblemsPage() {
   };
   const loading = response?.query !== queryString;
   const problems = loading ? [] : response?.problems || [];
+  const solvedCount = problems.filter((problem) => problem.solved).length;
   const error = loading ? "" : response?.error || "";
 
   useEffect(() => {
@@ -56,6 +57,10 @@ export default function ProblemsPage() {
       </section>
       {error && <div className="catalog-message" role="alert">{error.includes("Authentication") || error.includes("session") ? <>Please <Link to="/login">sign in</Link> to browse your practice set.</> : error}</div>}
       {loading ? <p className="catalog-message" role="status">Loading problems…</p> : !error && problems.length === 0 ? <div className="catalog-message"><p>No problems match these filters yet.</p>{hasFilters && <button type="button" className="btn-outline-cv btn-sm catalog-clear-btn" onClick={clearFilters}>Clear filters</button>}</div> : null}
+      {!error && problems.length > 0 && <div className="catalog-meta" role="status">
+        <span>Showing {problems.length} {problems.length === 1 ? "problem" : "problems"} · {solvedCount} solved</span>
+        {hasFilters && <button type="button" className="catalog-meta-reset" onClick={clearFilters}>Reset filters</button>}
+      </div>}
       {!error && problems.length > 0 && <section className="problem-list" aria-label="Problems">
         {problems.map((problem, index) => <Link className="catalog-problem" to={`/problems/${problem._id}`} key={problem._id}>
           <span className={`catalog-check ${problem.solved ? "is-solved" : ""}`} aria-label={problem.solved ? "Solved" : "Not solved"}>{problem.solved ? "✓" : String(index + 1).padStart(2, "0")}</span>
