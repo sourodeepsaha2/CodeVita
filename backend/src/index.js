@@ -57,6 +57,10 @@ app.use('/submission',submitRouter);
 app.use('/journal',reflectionRouter);
 app.use('/progress',progressRouter);
 
+app.use((_req, res) => {
+    res.status(404).json({ error: 'Route not found.' });
+});
+
 const startServer = async () => {
     const port = Number(process.env.PORT) || 3000;
 
