@@ -29,6 +29,7 @@ function ProblemPractice({ id, search }) {
   const [blocker, setBlocker] = useState("");
   const [confidence, setConfidence] = useState("2");
   const [reflectionMessage, setReflectionMessage] = useState("");
+  const [copiedCaseIndex, setCopiedCaseIndex] = useState(null);
   useDocumentTitle(problem?.title || "Problem");
 
   useEffect(() => {
@@ -74,6 +75,18 @@ function ProblemPractice({ id, search }) {
   const resetCode = () => {
     setCode(starterCode);
     setError("");
+  };
+
+  const copySampleInput = async (input, index) => {
+    try {
+      await navigator.clipboard?.writeText(input);
+      setCopiedCaseIndex(index);
+      window.setTimeout(() => {
+        setCopiedCaseIndex((current) => (current === index ? null : current));
+      }, 1500);
+    } catch {
+      /* clipboard may be unavailable in restricted contexts */
+    }
   };
 
   const handleEditorKeyDown = (event) => {
@@ -147,7 +160,11 @@ function ProblemPractice({ id, search }) {
         <h2>Problem</h2>
         <p className="problem-description">{problem.description}</p>
         {problem.visibleTestCases?.map((testCase, index) => <article className="sample-case" key={`${index}-${testCase.input}`}>
-          <h3>Example {index + 1}</h3><pre><strong>Input: </strong>{testCase.input}{"\n"}<strong>Output: </strong>{testCase.output}</pre>
+          <div className="sample-case-header">
+            <h3>Example {index + 1}</h3>
+            <button type="button" className="sample-copy-btn" onClick={() => copySampleInput(testCase.input, index)} aria-label={`Copy example ${index + 1} input`}>{copiedCaseIndex === index ? "Copied" : "Copy input"}</button>
+          </div>
+          <pre><strong>Input: </strong>{testCase.input}{"\n"}<strong>Output: </strong>{testCase.output}</pre>
           {testCase.explanation && <p>{testCase.explanation}</p>}
         </article>)}
       </section>
