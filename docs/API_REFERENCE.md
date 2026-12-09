@@ -13,6 +13,7 @@ Returns readiness checks for database and cache connections.
   ```json
   {
     "status": "ok",
+    "uptimeSeconds": 1240,
     "checks": {
       "database": true,
       "redis": true

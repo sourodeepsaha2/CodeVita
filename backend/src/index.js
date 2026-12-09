@@ -47,6 +47,7 @@ app.get('/health', (_req, res) => {
     const ready = databaseReady && redisReady;
     res.status(ready ? 200 : 503).json({
         status: ready ? 'ok' : 'starting',
+        uptimeSeconds: Math.floor(process.uptime()),
         checks: { database: databaseReady, redis: redisReady },
     });
 });
