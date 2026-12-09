@@ -80,6 +80,19 @@ function ProblemPractice({ id, search }) {
     if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && !submitting && code.trim()) {
       event.preventDefault();
       event.currentTarget.form?.requestSubmit();
+      return;
+    }
+    if (event.key === "Tab" && !event.shiftKey) {
+      event.preventDefault();
+      const target = event.currentTarget;
+      const start = target.selectionStart;
+      const end = target.selectionEnd;
+      const nextCode = `${code.slice(0, start)}  ${code.slice(end)}`;
+      setCode(nextCode);
+      window.requestAnimationFrame(() => {
+        target.selectionStart = start + 2;
+        target.selectionEnd = start + 2;
+      });
     }
   };
 
