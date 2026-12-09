@@ -17,6 +17,12 @@ export default function ProblemsPage() {
   if (tag) query.set("tag", tag);
   if (search.trim()) query.set("search", search.trim());
   const queryString = query.toString();
+  const hasFilters = Boolean(difficulty || tag || search.trim());
+  const clearFilters = () => {
+    setDifficulty("");
+    setTag("");
+    setSearch("");
+  };
   const loading = response?.query !== queryString;
   const problems = loading ? [] : response?.problems || [];
   const error = loading ? "" : response?.error || "";
@@ -49,7 +55,7 @@ export default function ProblemsPage() {
         </select>
       </section>
       {error && <div className="catalog-message" role="alert">{error.includes("Authentication") || error.includes("session") ? <>Please <Link to="/login">sign in</Link> to browse your practice set.</> : error}</div>}
-      {loading ? <p className="catalog-message" role="status">Loading problems…</p> : !error && problems.length === 0 ? <p className="catalog-message">No problems match these filters yet.</p> : null}
+      {loading ? <p className="catalog-message" role="status">Loading problems…</p> : !error && problems.length === 0 ? <div className="catalog-message"><p>No problems match these filters yet.</p>{hasFilters && <button type="button" className="btn-outline-cv btn-sm catalog-clear-btn" onClick={clearFilters}>Clear filters</button>}</div> : null}
       {!error && problems.length > 0 && <section className="problem-list" aria-label="Problems">
         {problems.map((problem, index) => <Link className="catalog-problem" to={`/problems/${problem._id}`} key={problem._id}>
           <span className={`catalog-check ${problem.solved ? "is-solved" : ""}`} aria-label={problem.solved ? "Solved" : "Not solved"}>{problem.solved ? "✓" : String(index + 1).padStart(2, "0")}</span>
