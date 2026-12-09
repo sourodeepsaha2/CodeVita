@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { apiRequest } from "../lib/api";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 /* ─── Password Strength Meter ─── */
 function PasswordStrength({ password }) {
@@ -62,6 +63,7 @@ function PasswordStrength({ password }) {
 }
 
 export default function SignupPage() {
+  useDocumentTitle("Create account");
   const navigate = useNavigate();
   const [form, setForm] = useState({ username: "", email: "", password: "", confirm: "" });
   const [showPass, setShowPass] = useState(false);
