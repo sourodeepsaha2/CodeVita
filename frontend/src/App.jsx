@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router";
 import Navbar from "./components/Navbar";
 import BackToTop from "./components/BackToTop";
 import ScrollProgress from "./components/ScrollProgress";
+import ScrollToTop from "./components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
@@ -16,6 +17,7 @@ import "./App.css";
 function App() {
   return (
     <>
+      <ScrollToTop />
       <ScrollProgress />
       <CommandPalette />
       <Navbar />
