@@ -6,6 +6,10 @@ import {
   getNextReviewAt,
   getReviewIntervalDays,
   parseReflectionBackup,
+  scheduleReflectionReview,
+  setReflectionFavorite,
+  snoozeReflectionReview,
+  updateReflection,
 } from "../src/lib/reflectionJournal.js";
 
 describe("reflectionJournal helpers", () => {
@@ -69,6 +73,61 @@ describe("reflectionJournal helpers", () => {
     });
     assert.throws(() => parseReflectionBackup(JSON.stringify({ format: "other", version: 1 })), {
       message: "This file isn’t an AlgoLog journal backup.",
+    });
+  });
+
+  test("toggles favorite flag and trims edited fields immutably", () => {
+    const entry = createReflection({
+      id: "entry-2",
+      problem: "Move Zeroes",
+      approach: "Two pointers",
+      blocker: "Lost order",
+      confidence: 2,
+    });
+    const favorited = setReflectionFavorite(entry, true);
+    assert.equal(favorited.isFavorite, true);
+    assert.equal(entry.isFavorite, false);
+
+    const edited = updateReflection(favorited, {
+      problem: "  Move Zeroes  ",
+      approach: "  Write pointer  ",
+      blocker: "  Swap carefully  ",
+    });
+    assert.equal(edited.problem, "Move Zeroes");
+    assert.equal(edited.approach, "Write pointer");
+    assert.equal(edited.blocker, "Swap carefully");
+  });
+
+  test("increments reviewCount and updates confidence when reviewed", () => {
+    const entry = createReflection({
+      id: "entry-3",
+      problem: "Climbing Steps",
+      approach: "Bottom-up DP",
+      blocker: "Base case n=0",
+      confidence: 1,
+    });
+    const reviewed = scheduleReflectionReview(entry, 4);
+    assert.equal(reviewed.reviewCount, 1);
+    assert.equal(reviewed.confidence, 4);
+    assert.equal(typeof reviewed.lastReviewedAt, "string");
+  });
+
+  test("snoozes by allowed intervals and rejects unsupported durations", () => {
+    const base = new Date("2026-06-01T00:00:00.000Z");
+    const entry = createReflection({
+      id: "entry-4",
+      problem: "Valid Brackets",
+      approach: "Use stack",
+      blocker: "Unclosed bracket",
+      confidence: 2,
+    });
+    const snoozed = snoozeReflectionReview(entry, 3, base);
+    const diffDays = Math.round((new Date(snoozed.nextReviewAt).getTime() - base.getTime()) / (1000 * 60 * 60 * 24));
+    assert.equal(diffDays, 3);
+
+    assert.throws(() => snoozeReflectionReview(entry, 5, base), {
+      name: "RangeError",
+      message: "Choose a snooze period of 1, 3, or 7 days.",
     });
   });
 });
