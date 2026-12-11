@@ -1,3 +1,4 @@
+const crypto = require('node:crypto');
 const express = require('express')
 const app = express();
 require('dotenv').config();
@@ -15,7 +16,13 @@ const progressRouter = require('./routes/progress');
 
 
 app.disable('x-powered-by');
-app.use((_req, res, next) => {
+app.use((req, res, next) => {
+    const incomingId = req.get('x-request-id');
+    const requestId = incomingId && /^[a-zA-Z0-9._-]{1,64}$/.test(incomingId)
+        ? incomingId
+        : crypto.randomUUID();
+    req.requestId = requestId;
+    res.setHeader('X-Request-Id', requestId);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'no-referrer');
