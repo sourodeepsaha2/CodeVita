@@ -5,6 +5,7 @@ import { createReflection } from "../lib/reflectionJournal";
 import { createRemoteReflection } from "../lib/reflectionApi";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { getBlindRetryUrl, isBlindRetry } from "../lib/retryMode";
+import { indentSelection, outdentSelection } from "../lib/editorIndent";
 
 export default function ProblemPage() {
   const { id } = useParams();
@@ -95,16 +96,15 @@ function ProblemPractice({ id, search }) {
       event.currentTarget.form?.requestSubmit();
       return;
     }
-    if (event.key === "Tab" && !event.shiftKey) {
+    if (event.key === "Tab") {
       event.preventDefault();
       const target = event.currentTarget;
-      const start = target.selectionStart;
-      const end = target.selectionEnd;
-      const nextCode = `${code.slice(0, start)}  ${code.slice(end)}`;
-      setCode(nextCode);
+      const transform = event.shiftKey ? outdentSelection : indentSelection;
+      const updated = transform(code, target.selectionStart, target.selectionEnd);
+      setCode(updated.value);
       window.requestAnimationFrame(() => {
-        target.selectionStart = start + 2;
-        target.selectionEnd = start + 2;
+        target.selectionStart = updated.selectionStart;
+        target.selectionEnd = updated.selectionEnd;
       });
     }
   };
