@@ -161,3 +161,14 @@ Aggregates the learner's submissions, six-week activity heatmap, breakthrough co
     }
   }
   ```
+
+---
+
+## 7. Response Conventions & Tracing
+
+- **Request Tracing**: Every response includes an `X-Request-Id` header. Clients may send a safe `X-Request-Id` (1–64 alphanumeric, `.`, `_`, or `-` characters) to propagate an existing trace ID; otherwise the server generates a UUID.
+- **Security Headers**: Responses set `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Referrer-Policy: no-referrer`, and omit `X-Powered-By`.
+- **Unknown Routes**: Unmatched endpoints return HTTP `404` with a JSON payload:
+  ```json
+  { "error": "Route not found." }
+  ```
