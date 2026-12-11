@@ -203,7 +203,7 @@ function ProblemPractice({ id, search }) {
         {reflectionMessage && <p className="reflection-saved" role="status">{reflectionMessage} <Link to="/review">Open journal</Link></p>}
       </form>
     </div>
-    {showReflection && <div className="reflection-backdrop" role="presentation"><form className="reflection-dialog" onSubmit={saveAttemptReflection} role="dialog" aria-modal="true" aria-labelledby="reflection-heading">
+    {showReflection && <div className="reflection-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget && !savingReflection) setShowReflection(false); }}><form className="reflection-dialog" onSubmit={saveAttemptReflection} role="dialog" aria-modal="true" aria-labelledby="reflection-heading">
       <p className="review-eyebrow">MAKE THE ATTEMPT COUNT</p><h2 id="reflection-heading">{result?.status === "accepted" ? "Capture the breakthrough" : "What will you remember?"}</h2>
       <p>{result?.status === "accepted" ? "Write down the key idea that made it work so you can reuse it later." : "Your run didn’t pass all tests. Capture the idea and the snag while it’s fresh."}</p>
       <label htmlFor="reflection-approach">{result?.status === "accepted" ? "What idea or pattern made it work?" : "What was your approach?"} <span aria-hidden="true">*</span></label>
