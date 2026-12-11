@@ -47,7 +47,7 @@ export default function ProblemsPage() {
         <p>Keep a record of what tripped you up, then come back when it matters.</p>
       </header>
       <section className="catalog-controls" aria-label="Filter problems">
-        <input aria-label="Search problems" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by problem title" />
+        <input type="search" aria-label="Search problems" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by problem title" />
         <select aria-label="Filter by difficulty" value={difficulty} onChange={(event) => setDifficulty(event.target.value)}>
           <option value="">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option>
         </select>
