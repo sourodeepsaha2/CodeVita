@@ -8,6 +8,8 @@ const COMMANDS = [
   { label: "Create an account", detail: "Sign up for AlgoLog", href: "/signup", keywords: "register signup join" },
   { label: "Log in", detail: "Continue to your account", href: "/login", keywords: "signin sign in" },
   { label: "Open reflection journal", detail: "Review your problem solving notes", href: "/review", keywords: "practice journal review spaced repetition" },
+  { label: "Open due reflections", detail: "Jump straight to reflections ready for review", href: "/review?filter=due", keywords: "due queue revisit overdue spaced repetition" },
+  { label: "Open retry notes", detail: "Filter reflections captured from failed attempts", href: "/review?filter=struggle", keywords: "struggle mistakes failed retry notes" },
   { label: "View learning progress", detail: "See practice activity and topics to revisit", href: "/progress", keywords: "progress insights activity mistakes topics analytics" },
 ];
 
