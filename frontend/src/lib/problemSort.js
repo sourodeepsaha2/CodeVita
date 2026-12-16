@@ -7,6 +7,25 @@ export const SORT_OPTIONS = [
 ];
 
 const DIFFICULTY_RANK = { Easy: 0, Medium: 1, Hard: 2 };
+const SORT_STORAGE_KEY = "algolog:problemSort";
+
+/** Reads the last chosen sort mode for this browser session (falls back to default). */
+export function loadSortPreference(storage = globalThis.sessionStorage) {
+  try {
+    const stored = storage?.getItem(SORT_STORAGE_KEY);
+    return SORT_OPTIONS.some((option) => option.value === stored) ? stored : "default";
+  } catch {
+    return "default";
+  }
+}
+
+export function saveSortPreference(mode, storage = globalThis.sessionStorage) {
+  try {
+    storage?.setItem(SORT_STORAGE_KEY, mode);
+  } catch {
+    /* storage can be unavailable (private mode) */
+  }
+}
 const rank = (problem) => DIFFICULTY_RANK[problem.difficulty] ?? 3;
 const byTitle = (a, b) => String(a.title).localeCompare(String(b.title));
 

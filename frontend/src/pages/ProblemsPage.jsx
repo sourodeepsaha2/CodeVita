@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { apiRequest } from "../lib/api";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { SORT_OPTIONS, sortProblems } from "../lib/problemSort";
+import { SORT_OPTIONS, loadSortPreference, saveSortPreference, sortProblems } from "../lib/problemSort";
 
 const tags = ["All topics", "Array", "String", "Linkedlist", "Stack", "Queue", "Tree", "Graph", "DP"];
 
@@ -11,7 +11,7 @@ export default function ProblemsPage() {
   const [difficulty, setDifficulty] = useState("");
   const [tag, setTag] = useState("");
   const [search, setSearch] = useState("");
-  const [sort, setSort] = useState("default");
+  const [sort, setSort] = useState(loadSortPreference);
   const [response, setResponse] = useState(null);
 
   const query = new URLSearchParams();
@@ -56,7 +56,7 @@ export default function ProblemsPage() {
         <select aria-label="Filter by topic" value={tag} onChange={(event) => setTag(event.target.value)}>
           {tags.map((item) => <option key={item} value={item === "All topics" ? "" : item}>{item}</option>)}
         </select>
-        <select aria-label="Sort problems" value={sort} onChange={(event) => setSort(event.target.value)}>
+        <select aria-label="Sort problems" value={sort} onChange={(event) => { setSort(event.target.value); saveSortPreference(event.target.value); }}>
           {SORT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
       </section>

@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { SORT_OPTIONS, sortProblems } from "../src/lib/problemSort.js";
+import { SORT_OPTIONS, loadSortPreference, saveSortPreference, sortProblems } from "../src/lib/problemSort.js";
 
 const problems = [
   { title: "Pair Sum", difficulty: "Easy", solved: true },
@@ -37,5 +37,25 @@ describe("sortProblems", () => {
 
   test("exposes a default option first", () => {
     assert.equal(SORT_OPTIONS[0].value, "default");
+  });
+});
+
+describe("sort preference storage", () => {
+  const makeStorage = (initial = {}) => {
+    const data = { ...initial };
+    return { getItem: (key) => data[key] ?? null, setItem: (key, value) => { data[key] = value; } };
+  };
+
+  test("round-trips a valid mode", () => {
+    const storage = makeStorage();
+    saveSortPreference("title", storage);
+    assert.equal(loadSortPreference(storage), "title");
+  });
+
+  test("falls back to default for unknown values or throwing storage", () => {
+    assert.equal(loadSortPreference(makeStorage({ "algolog:problemSort": "bogus" })), "default");
+    const broken = { getItem() { throw new Error("denied"); }, setItem() { throw new Error("denied"); } };
+    assert.equal(loadSortPreference(broken), "default");
+    assert.doesNotThrow(() => saveSortPreference("title", broken));
   });
 });
