@@ -16,4 +16,6 @@ After any completed judge run, learners can capture a reflection. Accepted runs 
 
 The Progress page recommends a next session from due journal entries and repeated struggle topics, with a curated problem fallback when there is nothing to review.
 
+The problem catalog can be sorted by difficulty, title, or unsolved-first. Sorting happens in the browser on the already-filtered results, and the chosen order is remembered for the current browser session.
+
 See [the backend setup guide](../backend/README.md) for local services and the starter problem catalog.
