@@ -196,7 +196,10 @@ function ProblemPractice({ id, search }) {
         <label className="sr-only" htmlFor="source-code">Your solution</label>
         <textarea id="source-code" className="source-editor" spellCheck="false" value={code} onChange={(event) => setCode(event.target.value)} onKeyDown={handleEditorKeyDown} placeholder="Write your solution here…" />
         <div className="editor-footer">
-          <span>{code ? code.split("\n").length : 0} lines · {code.length} chars</span>
+          <span>
+            {code ? code.split("\n").length : 0} lines · {code.length} chars
+            {!blindRetry && code && code !== starterCode && <em className="editor-draft-status"> · Draft saved</em>}
+          </span>
           <span>Ctrl / ⌘ + Enter to submit</span>
         </div>
         {error && <p className="submission-error" role="alert">{error}</p>}
