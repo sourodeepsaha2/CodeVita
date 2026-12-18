@@ -18,4 +18,6 @@ The Progress page recommends a next session from due journal entries and repeate
 
 The problem catalog can be sorted by difficulty, title, or unsolved-first. Sorting happens in the browser on the already-filtered results, and the chosen order is remembered for the current browser session.
 
+While solving a problem, edits are auto-saved locally per problem and language so accidental reloads do not lose work (Blind retry sessions always start from the starter template). Each problem page also includes an opt-in session stopwatch that pauses automatically while submitting or writing a reflection.
+
 See [the backend setup guide](../backend/README.md) for local services and the starter problem catalog.
