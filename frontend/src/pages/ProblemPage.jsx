@@ -6,6 +6,7 @@ import { createRemoteReflection } from "../lib/reflectionApi";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { getBlindRetryUrl, isBlindRetry } from "../lib/retryMode";
 import { indentSelection, outdentSelection } from "../lib/editorIndent";
+import { clearCodeDraft, loadCodeDraft, saveCodeDraft } from "../lib/codeDrafts";
 
 export default function ProblemPage() {
   const { id } = useParams();
@@ -44,13 +45,16 @@ function ProblemPractice({ id, search }) {
         setProblem(item);
         setSubmissionHistory(history.submissions || []);
         const starter = item.startCode?.find((entry) => entry.language?.toLowerCase() === "javascript") || item.startCode?.[0];
-        if (starter) setLanguage(starter.language.toLowerCase());
-        setCode(starter?.CompleteCode || starter?.completeCode || "");
+        const initialLanguage = starter ? starter.language.toLowerCase() : "javascript";
+        const initialStarter = starter?.CompleteCode || starter?.completeCode || "";
+        setLanguage(initialLanguage);
+        const savedDraft = blindRetry ? null : loadCodeDraft(id, initialLanguage);
+        setCode(savedDraft ?? initialStarter);
       })
       .catch((requestError) => { if (active) setError(requestError.message); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [id]);
+  }, [id, blindRetry]);
 
   useEffect(() => {
     if (!showReflection) return undefined;
@@ -68,12 +72,23 @@ function ProblemPractice({ id, search }) {
 
   const starterCode = getStarterCode(language);
 
+  useEffect(() => {
+    if (!problem || blindRetry) return undefined;
+    const timer = window.setTimeout(() => {
+      saveCodeDraft(id, language, code, starterCode);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [id, problem, blindRetry, language, code, starterCode]);
+
   const changeLanguage = (nextLanguage) => {
     setLanguage(nextLanguage);
-    setCode(getStarterCode(nextLanguage));
+    const nextStarter = getStarterCode(nextLanguage);
+    const savedDraft = blindRetry ? null : loadCodeDraft(id, nextLanguage);
+    setCode(savedDraft ?? nextStarter);
   };
 
   const resetCode = () => {
+    if (!blindRetry) clearCodeDraft(id, language);
     setCode(starterCode);
     setError("");
   };
