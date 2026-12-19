@@ -20,4 +20,6 @@ The problem catalog can be sorted by difficulty, title, or unsolved-first. Sorti
 
 While solving a problem, edits are auto-saved locally per problem and language so accidental reloads do not lose work (Blind retry sessions always start from the starter template). Each problem page also includes an opt-in session stopwatch that pauses automatically while submitting or writing a reflection.
 
+The reflection journal can be exported as a standalone Markdown study sheet (`.md`), individual notes can be copied as Markdown, and the review queue supports sorting by next due date, lowest confidence, most recent, or most reviewed.
+
 See [the backend setup guide](../backend/README.md) for local services and the starter problem catalog.
