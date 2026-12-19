@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { createReflection, loadReflections, clearReflections, getReviewIntervalDays, createReflectionBackup, parseReflectionBackup, SNOOZE_OPTIONS } from "../lib/reflectionJournal";
 import { listReflections, createRemoteReflection, importRemoteReflections, updateRemoteReflection, reviewRemoteReflection, snoozeRemoteReflection, deleteRemoteReflection } from "../lib/reflectionApi";
+import { exportJournalMarkdown } from "../lib/reflectionMarkdown";
 import { getBlindRetryUrl } from "../lib/retryMode";
 import "./ReviewPage.css";
 
@@ -139,10 +140,21 @@ export default function ReviewPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `code-vita-journal-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `algolog-journal-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
     setBackupMessage("Journal backup downloaded.");
+  };
+
+  const exportMarkdown = () => {
+    const blob = new Blob([exportJournalMarkdown(reflections)], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `algolog-study-notes-${new Date().toISOString().slice(0, 10)}.md`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+    setBackupMessage("Study notes exported as Markdown.");
   };
 
   const importBackup = async (event) => {
@@ -205,6 +217,7 @@ export default function ReviewPage() {
           <p>Export your account entries or restore them from an AlgoLog backup.</p>
         </div>
         <div className="journal-backup-actions">
+          <button type="button" className="btn-outline-cv" onClick={exportMarkdown} disabled={reflections.length === 0}>Export Markdown</button>
           <button type="button" className="btn-outline-cv" onClick={exportBackup}>Download backup</button>
           <button type="button" className="btn-outline-cv" onClick={() => backupInputRef.current?.click()}>Import backup</button>
           <input ref={backupInputRef} type="file" accept=".json,application/json" onChange={importBackup} aria-label="Choose an AlgoLog journal backup" hidden />
