@@ -4,6 +4,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { createReflection, loadReflections, clearReflections, getReviewIntervalDays, createReflectionBackup, parseReflectionBackup, SNOOZE_OPTIONS } from "../lib/reflectionJournal";
 import { listReflections, createRemoteReflection, importRemoteReflections, updateRemoteReflection, reviewRemoteReflection, snoozeRemoteReflection, deleteRemoteReflection } from "../lib/reflectionApi";
 import { exportJournalMarkdown, formatReflectionMarkdown } from "../lib/reflectionMarkdown";
+import { REFLECTION_SORT_OPTIONS, sortReflections } from "../lib/reflectionSort";
 import { getBlindRetryUrl } from "../lib/retryMode";
 import "./ReviewPage.css";
 
@@ -16,6 +17,7 @@ export default function ReviewPage() {
   const [journalError, setJournalError] = useState("");
   const [mutationError, setMutationError] = useState("");
   const [queueFilter, setQueueFilter] = useState(initialFilter);
+  const [sortOrder, setSortOrder] = useState("due");
   const [searchQuery, setSearchQuery] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [backupMessage, setBackupMessage] = useState("");
@@ -200,7 +202,7 @@ export default function ReviewPage() {
   if (journalError && reflections.length === 0) return <main className="review-page"><header className="review-header"><p className="review-eyebrow">LEARN FROM EVERY ATTEMPT</p><h1>Your reflection journal</h1></header><div className="review-filter-empty glass-card" role="alert">{journalError}{journalError.includes("Authentication") || journalError.toLowerCase().includes("session") ? <> <Link to="/login">Sign in</Link> to open your journal.</> : null}</div></main>;
 
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase();
-  const visibleReflections = reflections
+  const filteredReflections = reflections
     .filter((reflection) => !normalizedQuery ||
       [reflection.problem, reflection.approach, reflection.blocker]
         .some((value) => value.toLocaleLowerCase().includes(normalizedQuery))
@@ -212,8 +214,8 @@ export default function ReviewPage() {
       if (queueFilter === "struggle") return reflection.outcome === "struggle";
       const due = new Date(reflection.nextReviewAt) <= now;
       return queueFilter === "due" ? due : !due;
-    })
-    .sort((a, b) => new Date(a.nextReviewAt) - new Date(b.nextReviewAt));
+    });
+  const visibleReflections = sortReflections(filteredReflections, sortOrder);
   const dueCount = reflections.filter((reflection) => new Date(reflection.nextReviewAt) <= now).length;
   const completedReviews = reflections.reduce((total, reflection) => total + (Number(reflection.reviewCount) || 0), 0);
 
@@ -263,6 +265,14 @@ export default function ReviewPage() {
             <label className="review-search">
               <span className="sr-only">Search journal entries</span>
               <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search problems and notes" />
+            </label>
+            <label className="review-sort">
+              <span className="sr-only">Sort review queue</span>
+              <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
+                {REFLECTION_SORT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </select>
             </label>
             <div className="review-filters" role="group" aria-label="Filter review queue">
               {[{ id: "all", label: "All" }, { id: "due", label: "Due" }, { id: "upcoming", label: "Upcoming" }, { id: "saved", label: "Saved" }, { id: "breakthrough", label: "Breakthroughs" }, { id: "struggle", label: "Retry notes" }].map((filter) => (
