@@ -294,9 +294,24 @@
   color: var(--cv-text-muted);
 }
 
-.review-search input:focus {
+.review-search input:focus,
+.review-sort select:focus {
   border-color: var(--cv-accent);
   box-shadow: 0 0 0 3px rgba(109, 145, 245, 0.13);
+}
+
+.review-sort select {
+  min-height: 36px;
+  padding: 8px 11px;
+  border: 1px solid var(--cv-border);
+  border-radius: 9px;
+  outline: none;
+  color: var(--cv-text);
+  background: var(--cv-input-bg);
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .review-filters {
@@ -710,7 +725,9 @@
   }
 
   .review-search,
-  .review-search input {
+  .review-search input,
+  .review-sort,
+  .review-sort select {
     width: 100%;
   }
 
