@@ -8,15 +8,26 @@ import { REFLECTION_SORT_OPTIONS, sortReflections } from "../lib/reflectionSort"
 import { getBlindRetryUrl } from "../lib/retryMode";
 import "./ReviewPage.css";
 
+const VALID_QUEUE_FILTERS = ["due", "upcoming", "saved", "breakthrough", "struggle"];
+
 export default function ReviewPage() {
   useDocumentTitle("Reflection Journal");
-  const [searchParams] = useSearchParams();
-  const initialFilter = ["due", "breakthrough", "struggle"].includes(searchParams.get("filter")) ? searchParams.get("filter") : "all";
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlFilter = searchParams.get("filter");
+  const queueFilter = VALID_QUEUE_FILTERS.includes(urlFilter) ? urlFilter : "all";
+  const setQueueFilter = (nextFilter) => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextFilter === "all") {
+      nextParams.delete("filter");
+    } else {
+      nextParams.set("filter", nextFilter);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
   const [reflections, setReflections] = useState([]);
   const [pageLoading, setPageLoading] = useState(true);
   const [journalError, setJournalError] = useState("");
   const [mutationError, setMutationError] = useState("");
-  const [queueFilter, setQueueFilter] = useState(initialFilter);
   const [sortOrder, setSortOrder] = useState("due");
   const [searchQuery, setSearchQuery] = useState("");
   const [editingId, setEditingId] = useState(null);
