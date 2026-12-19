@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { createReflection, loadReflections, clearReflections, getReviewIntervalDays, createReflectionBackup, parseReflectionBackup, SNOOZE_OPTIONS } from "../lib/reflectionJournal";
 import { listReflections, createRemoteReflection, importRemoteReflections, updateRemoteReflection, reviewRemoteReflection, snoozeRemoteReflection, deleteRemoteReflection } from "../lib/reflectionApi";
-import { exportJournalMarkdown } from "../lib/reflectionMarkdown";
+import { exportJournalMarkdown, formatReflectionMarkdown } from "../lib/reflectionMarkdown";
 import { getBlindRetryUrl } from "../lib/retryMode";
 import "./ReviewPage.css";
 
@@ -21,6 +21,7 @@ export default function ReviewPage() {
   const [backupMessage, setBackupMessage] = useState("");
   const [favoriteMessage, setFavoriteMessage] = useState("");
   const [reviewMessage, setReviewMessage] = useState("");
+  const [copiedId, setCopiedId] = useState(null);
   const [now, setNow] = useState(() => new Date());
   const backupInputRef = useRef(null);
 
@@ -155,6 +156,18 @@ export default function ReviewPage() {
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
     setBackupMessage("Study notes exported as Markdown.");
+  };
+
+  const copyReflectionMarkdown = async (reflection) => {
+    try {
+      await navigator.clipboard?.writeText(formatReflectionMarkdown(reflection));
+      setCopiedId(reflection.id);
+      window.setTimeout(() => {
+        setCopiedId((current) => (current === reflection.id ? null : current));
+      }, 1500);
+    } catch {
+      setBackupMessage("Could not access the clipboard to copy this note.");
+    }
   };
 
   const importBackup = async (event) => {
@@ -296,6 +309,7 @@ export default function ReviewPage() {
                           >
                             <span aria-hidden="true">{reflection.isFavorite ? "★" : "☆"}</span>
                           </button>
+                          <button type="button" className="reflection-edit-button" onClick={() => copyReflectionMarkdown(reflection)} aria-label={`Copy Markdown note for ${reflection.problem}`} title="Copy as Markdown">{copiedId === reflection.id ? "Copied" : "Copy"}</button>
                           <button type="button" className="reflection-edit-button" onClick={() => setEditingId(reflection.id)} aria-label={`Edit reflection for ${reflection.problem}`}>Edit</button>
                           <button type="button" className="reflection-delete-button" onClick={() => removeReflection(reflection.id)} aria-label={`Delete reflection for ${reflection.problem}`} title="Delete reflection">×</button>
                         </div>
