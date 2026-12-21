@@ -1,16 +1,21 @@
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import { apiRequest } from "../lib/api";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { SORT_OPTIONS, loadSortPreference, saveSortPreference, sortProblems } from "../lib/problemSort";
 
 const tags = ["All topics", "Array", "String", "Linkedlist", "Stack", "Queue", "Tree", "Graph", "DP"];
+const difficulties = ["Easy", "Medium", "Hard"];
 
 export default function ProblemsPage() {
   useDocumentTitle("Practice problems");
-  const [difficulty, setDifficulty] = useState("");
-  const [tag, setTag] = useState("");
-  const [search, setSearch] = useState("");
+  const [searchParams] = useSearchParams();
+  const initialDifficulty = difficulties.includes(searchParams.get("difficulty")) ? searchParams.get("difficulty") : "";
+  const initialTag = tags.slice(1).includes(searchParams.get("tag")) ? searchParams.get("tag") : "";
+  const initialSearch = searchParams.get("search") || "";
+  const [difficulty, setDifficulty] = useState(initialDifficulty);
+  const [tag, setTag] = useState(initialTag);
+  const [search, setSearch] = useState(initialSearch);
   const [sort, setSort] = useState(loadSortPreference);
   const [response, setResponse] = useState(null);
 
