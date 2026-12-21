@@ -139,19 +139,25 @@ Snoozes an active reflection by 1, 3, or 7 days.
 ## 6. Learner Progress (`/progress`)
 
 ### `GET /progress`
-Aggregates the learner's submissions, six-week activity heatmap, breakthrough counts, repeated weak topics, and personalized next-session recommendation.
+Aggregates the learner's submissions, six-week activity heatmap, practice streaks, breakthrough counts, repeated weak topics, and personalized next-session recommendation.
 - **Access**: Authenticated
 - **Response**:
   ```json
   {
-    "metrics": {
-      "totalSubmissions": 24,
-      "acceptedCount": 8,
-      "breakthroughCount": 6,
-      "dueReviews": 2
+    "summary": {
+      "attempts": 24,
+      "accepted": 8,
+      "solved": 6,
+      "acceptanceRate": 33,
+      "activeDays": 11,
+      "currentStreak": 3,
+      "longestStreak": 5,
+      "dueReflections": 2,
+      "breakthroughs": 6,
+      "struggles": 4
     },
-    "weakTopics": [
-      { "topic": "Dynamic Programming", "retries": 5, "problems": 2 }
+    "topics": [
+      { "topic": "DP", "retries": 5, "problems": 2 }
     ],
     "nextSession": {
       "kind": "due-review",
