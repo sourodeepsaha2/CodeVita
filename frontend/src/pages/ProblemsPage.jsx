@@ -9,7 +9,7 @@ const difficulties = ["Easy", "Medium", "Hard"];
 
 export default function ProblemsPage() {
   useDocumentTitle("Practice problems");
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const initialDifficulty = difficulties.includes(searchParams.get("difficulty")) ? searchParams.get("difficulty") : "";
   const initialTag = tags.slice(1).includes(searchParams.get("tag")) ? searchParams.get("tag") : "";
   const initialSearch = searchParams.get("search") || "";
@@ -34,6 +34,10 @@ export default function ProblemsPage() {
   const problems = loading ? [] : sortProblems(response?.problems || [], sort);
   const solvedCount = problems.filter((problem) => problem.solved).length;
   const error = loading ? "" : response?.error || "";
+
+  useEffect(() => {
+    setSearchParams(queryString ? new URLSearchParams(queryString) : {}, { replace: true });
+  }, [queryString, setSearchParams]);
 
   useEffect(() => {
     let active = true;
