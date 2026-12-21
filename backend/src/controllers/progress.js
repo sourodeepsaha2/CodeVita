@@ -4,6 +4,7 @@ const Reflection = require('../models/reflection');
 const Problem = require('../models/problem');
 const User = require('../models/user');
 const buildNextSession = require('../utils/progressRecommendation');
+const { computeActivityStreaks } = require('../utils/activityStats');
 
 const getProgress = async (req, res) => {
     try {
@@ -67,6 +68,7 @@ const getProgress = async (req, res) => {
             if (entry) { entry.attempts = day.attempts; entry.accepted = day.accepted; }
         }
         const summary = totals[0] || { attempts: 0, accepted: 0, solved: 0 };
+        const streaks = computeActivityStreaks(days);
         const nextSession = buildNextSession({
             dueReflection: nextDueReflection,
             topics,
@@ -76,6 +78,7 @@ const getProgress = async (req, res) => {
         return res.status(200).json({
             summary: {
                 ...summary,
+                ...streaks,
                 acceptanceRate: summary.attempts ? Math.round((summary.accepted / summary.attempts) * 100) : 0,
                 dueReflections,
                 breakthroughs: reflectionOutcomes.find((entry) => entry._id === 'breakthrough')?.count || 0,
