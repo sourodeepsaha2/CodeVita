@@ -7,6 +7,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { getBlindRetryUrl, isBlindRetry } from "../lib/retryMode";
 import { indentSelection, outdentSelection } from "../lib/editorIndent";
 import { clearCodeDraft, loadCodeDraft, saveCodeDraft } from "../lib/codeDrafts";
+import { formatMemory, formatRuntime } from "../lib/submissionMetrics";
 import PracticeTimer from "../components/PracticeTimer";
 
 export default function ProblemPage() {
@@ -210,6 +211,8 @@ function ProblemPractice({ id, search }) {
         {result && <section className={`submission-result result-${result.status}`} aria-live="polite">
           <strong>{result.status === "accepted" ? "Accepted" : result.status === "wrong" ? "Not quite" : "Execution error"}</strong>
           <span>{result.testCasesPassed}/{result.testCasesTotal} tests passed</span>
+          {formatRuntime(result.runtime) && <span>Runtime: {formatRuntime(result.runtime)}</span>}
+          {formatMemory(result.memory) && <span>Memory: {formatMemory(result.memory)}</span>}
           {result.errorMessage && <pre>{result.errorMessage}</pre>}
         </section>}
         {blindRetry && result && submissionHistory.length > 0 && <p className="blind-retry-reveal" role="status">Your earlier attempts are now visible below. Compare what changed.</p>}
